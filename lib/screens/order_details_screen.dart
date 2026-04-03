@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
@@ -35,23 +36,23 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               Expanded(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.h),
                       _buildBrandCard(),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       _buildVoucherInfo(),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       _buildReceiverDetails(),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       _buildVoucherDetails(),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       _buildOrderSummaryCard(),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       _buildTabSection(),
-                      const SizedBox(height: 40),
+                      SizedBox(height: 40.h),
                     ],
                   ),
                 ),
@@ -65,19 +66,24 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   Widget _buildTopBar(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
       child: Row(
         children: [
           GestureDetector(
             onTap: () => Navigator.pop(context),
             child: Container(
-              width: 36, height: 36,
-              decoration: BoxDecoration(color: Colors.white.withOpacity(0.12), shape: BoxShape.circle),
-              child: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 15),
+              width: 36.w,
+              height: 36.h,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 15.sp),
             ),
           ),
-          const SizedBox(width: 16),
-          Text('Order Details', style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+          SizedBox(width: 16.w),
+          Text('Order Details',
+              style: GoogleFonts.outfit(fontSize: 18.sp, fontWeight: FontWeight.w700, color: Colors.white)),
         ],
       ),
     );
@@ -85,17 +91,25 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   Widget _buildBrandCard() {
     return Container(
-      height: 130,
-      decoration: BoxDecoration(color: const Color(0xFF3B63E8), borderRadius: BorderRadius.circular(16)),
+      height: 130.h,
+      decoration: BoxDecoration(color: const Color(0xFF3B63E8), borderRadius: BorderRadius.circular(16.r)),
       child: Center(
         child: Container(
-          width: 72, height: 72,
+          width: 72.w,
+          height: 72.h,
           decoration: BoxDecoration(
             color: const Color(0xFFFFCC00),
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [BoxShadow(color: const Color(0xFFFFCC00).withOpacity(0.3), blurRadius: 20)],
+            borderRadius: BorderRadius.circular(14.r),
+            boxShadow: [BoxShadow(color: const Color(0xFFFFCC00).withValues(alpha: 0.3), blurRadius: 20)],
           ),
-          child: const Center(child: Text('f', style: TextStyle(color: Color(0xFF2874F0), fontSize: 40, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic))),
+          child: Center(
+            child: Text('f',
+                style: TextStyle(
+                    color: const Color(0xFF2874F0),
+                    fontSize: 40.sp,
+                    fontWeight: FontWeight.bold,
+                    fontStyle: FontStyle.italic)),
+          ),
         ),
       ),
     );
@@ -107,14 +121,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Flipkart Voucher', style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
-          const SizedBox(height: 3),
-          Text('Purchased on: 31/10/2025', style: GoogleFonts.outfit(fontSize: 12, color: Colors.white.withOpacity(0.45))),
+          Text('Flipkart Voucher',
+              style: GoogleFonts.outfit(fontSize: 18.sp, fontWeight: FontWeight.w700, color: Colors.white)),
+          SizedBox(height: 3.h),
+          Text('Purchased on: 31/10/2025',
+              style: GoogleFonts.outfit(fontSize: 12.sp, color: Colors.white.withValues(alpha: 0.45))),
         ]),
         Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Text('Rs. 1000', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
-          const SizedBox(height: 3),
-          Text('Quantity: 1', style: GoogleFonts.outfit(fontSize: 12, color: Colors.white.withOpacity(0.45))),
+          Text('Rs. 1000',
+              style: GoogleFonts.outfit(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.white)),
+          SizedBox(height: 3.h),
+          Text('Quantity: 1',
+              style: GoogleFonts.outfit(fontSize: 12.sp, color: Colors.white.withValues(alpha: 0.45))),
         ]),
       ],
     );
@@ -143,49 +161,59 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   Widget _buildOrderSummaryCard() {
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(18.r),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.07),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.10)),
+        color: Colors.white.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Order Summary', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
-          const SizedBox(height: 14),
+          Text('Order Summary',
+              style: GoogleFonts.outfit(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.white)),
+          SizedBox(height: 14.h),
           _buildSummaryRow('Flipkart Voucher', '₹ 1,000', isHeader: true),
-          const SizedBox(height: 10),
-          Divider(color: Colors.white.withOpacity(0.10)),
-          const SizedBox(height: 10),
+          SizedBox(height: 10.h),
+          Divider(color: Colors.white.withValues(alpha: 0.10)),
+          SizedBox(height: 10.h),
           _buildSummaryRow('Net order Value', '₹ 1,000'),
-          const SizedBox(height: 7),
+          SizedBox(height: 7.h),
           _buildSummaryRow('Total Discount value', '-₹50', isDiscount: true),
-          const SizedBox(height: 7),
+          SizedBox(height: 7.h),
           _buildSummaryRow('Total Order Value (Inc. all Taxes)', '₹ 950'),
-          const SizedBox(height: 14),
-          Divider(color: Colors.white.withOpacity(0.10)),
-          const SizedBox(height: 12),
+          SizedBox(height: 14.h),
+          Divider(color: Colors.white.withValues(alpha: 0.10)),
+          SizedBox(height: 12.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('You Paid', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+              Text('You Paid',
+                  style: GoogleFonts.outfit(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.white)),
               Row(children: [
-                Text('Rs. 1000  ', style: GoogleFonts.outfit(fontSize: 12, color: Colors.white.withOpacity(0.40),
-                    decoration: TextDecoration.lineThrough, decorationColor: Colors.white.withOpacity(0.40))),
-                Text('Rs. 950', style: GoogleFonts.outfit(fontSize: 19, fontWeight: FontWeight.w800, color: Colors.white)),
+                Text('Rs. 1000  ',
+                    style: GoogleFonts.outfit(
+                        fontSize: 12.sp,
+                        color: Colors.white.withValues(alpha: 0.40),
+                        decoration: TextDecoration.lineThrough,
+                        decorationColor: Colors.white.withValues(alpha: 0.40))),
+                Text('Rs. 950',
+                    style: GoogleFonts.outfit(fontSize: 19.sp, fontWeight: FontWeight.w800, color: Colors.white)),
               ]),
             ],
           ),
-          const SizedBox(height: 12),
-          Divider(color: Colors.white.withOpacity(0.10)),
-          const SizedBox(height: 10),
+          SizedBox(height: 12.h),
+          Divider(color: Colors.white.withValues(alpha: 0.10)),
+          SizedBox(height: 10.h),
           RichText(
             text: TextSpan(
-              style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.55)),
+              style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.55)),
               children: [
                 const TextSpan(text: 'Woah! You just received a total '),
-                TextSpan(text: 'discount of ₹50', style: GoogleFonts.outfit(fontSize: 12.5, color: const Color(0xFF7B5CF5), fontWeight: FontWeight.w600)),
+                TextSpan(
+                    text: 'discount of ₹50',
+                    style: GoogleFonts.outfit(
+                        fontSize: 12.5.sp, color: const Color(0xFF7B5CF5), fontWeight: FontWeight.w600)),
               ],
             ),
           ),
@@ -198,8 +226,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(label, style: GoogleFonts.outfit(fontSize: isHeader ? 14 : 13, fontWeight: isHeader ? FontWeight.w600 : FontWeight.w400, color: Colors.white.withOpacity(isHeader ? 0.9 : 0.6)))),
-        Text(value, style: GoogleFonts.outfit(fontSize: isHeader ? 14 : 13, fontWeight: isHeader ? FontWeight.w600 : FontWeight.w500, color: isDiscount ? const Color(0xFF5FC88F) : Colors.white.withOpacity(0.85))),
+        Expanded(
+          child: Text(label,
+              style: GoogleFonts.outfit(
+                  fontSize: isHeader ? 14.sp : 13.sp,
+                  fontWeight: isHeader ? FontWeight.w600 : FontWeight.w400,
+                  color: Colors.white.withValues(alpha: isHeader ? 0.9 : 0.6))),
+        ),
+        Text(value,
+            style: GoogleFonts.outfit(
+                fontSize: isHeader ? 14.sp : 13.sp,
+                fontWeight: isHeader ? FontWeight.w600 : FontWeight.w500,
+                color: isDiscount ? const Color(0xFF5FC88F) : Colors.white.withValues(alpha: 0.85))),
       ],
     );
   }
@@ -210,15 +248,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       children: [
         Row(children: [
           _TabChip(label: 'Term & Conditions', isSelected: _showTerms, onTap: () => setState(() => _showTerms = true)),
-          const SizedBox(width: 10),
+          SizedBox(width: 10.w),
           _TabChip(label: 'How to Redeem', isSelected: !_showTerms, onTap: () => setState(() => _showTerms = false)),
         ]),
-        const SizedBox(height: 16),
-        Text(_lipsumShort, style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.50), height: 1.6)),
-        const SizedBox(height: 12),
-        Text(_lipsumShort, style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.50), height: 1.6)),
-        const SizedBox(height: 12),
-        Text(_lipsumShort, style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.50), height: 1.6)),
+        SizedBox(height: 16.h),
+        Text(_lipsumShort,
+            style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.50), height: 1.6)),
+        SizedBox(height: 12.h),
+        Text(_lipsumShort,
+            style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.50), height: 1.6)),
+        SizedBox(height: 12.h),
+        Text(_lipsumShort,
+            style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.50), height: 1.6)),
       ],
     );
   }
@@ -242,17 +283,21 @@ class _InfoSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: GoogleFonts.outfit(fontSize: 13, color: Colors.white.withOpacity(0.45), fontWeight: FontWeight.w500)),
-        const SizedBox(height: 10),
+        Text(title,
+            style: GoogleFonts.outfit(
+                fontSize: 13.sp, color: Colors.white.withValues(alpha: 0.45), fontWeight: FontWeight.w500)),
+        SizedBox(height: 10.h),
         Wrap(
-          spacing: 40,
-          runSpacing: 10,
+          spacing: 40.w,
+          runSpacing: 10.h,
           children: rows.map((r) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(r.label, style: GoogleFonts.outfit(fontSize: 12, color: Colors.white.withOpacity(0.45))),
-              const SizedBox(height: 2),
-              Text(r.value, style: GoogleFonts.outfit(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
+              Text(r.label,
+                  style: GoogleFonts.outfit(fontSize: 12.sp, color: Colors.white.withValues(alpha: 0.45))),
+              SizedBox(height: 2.h),
+              Text(r.value,
+                  style: GoogleFonts.outfit(fontSize: 14.sp, fontWeight: FontWeight.w600, color: Colors.white)),
             ],
           )).toList(),
         ),
@@ -272,13 +317,17 @@ class _TabChip extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white.withOpacity(0.15) : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withOpacity(isSelected ? 0.25 : 0.12)),
+          color: isSelected ? Colors.white.withValues(alpha: 0.15) : Colors.transparent,
+          borderRadius: BorderRadius.circular(20.r),
+          border: Border.all(color: Colors.white.withValues(alpha: isSelected ? 0.25 : 0.12)),
         ),
-        child: Text(label, style: GoogleFonts.outfit(fontSize: 13, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: Colors.white.withOpacity(isSelected ? 1.0 : 0.55))),
+        child: Text(label,
+            style: GoogleFonts.outfit(
+                fontSize: 13.sp,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                color: Colors.white.withValues(alpha: isSelected ? 1.0 : 0.55))),
       ),
     );
   }

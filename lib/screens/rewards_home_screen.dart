@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:optifii/widgets/promo_band_widget.dart';
 import 'package:optifii/widgets/band_card_widget.dart';
@@ -7,16 +8,16 @@ import 'all_categories_screen.dart';
 import 'order_history_screen.dart';
 import 'vouchar_details_scree.dart';
 
-class RewardsHomeScreen extends StatelessWidget {
-  const RewardsHomeScreen({super.key});
+class RewardsHomeScreenV1 extends StatelessWidget {
+  const RewardsHomeScreenV1({super.key});
 
   static const _bgGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [
-      Color(0xFF3B1F7A), // deep violet top
-      Color(0xFF1A1040), // dark indigo middle
-      Color(0xFF0D0B1E), // near-black bottom
+      Color(0xFF3B1F7A),
+      Color(0xFF1A1040),
+      Color(0xFF0D0B1E),
     ],
     stops: [0.0, 0.45, 1.0],
   );
@@ -38,19 +39,19 @@ class RewardsHomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12.h),
                       const PromoBanner(),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24.h),
                       _buildSectionHeader('Trending Brands', context),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12.h),
                       _buildTrendingBrands(context),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24.h),
                       _buildOptifiiPromo(),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24.h),
                       _buildSectionHeader('Popular Brands', context),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12.h),
                       _buildPopularBrands(context),
-                      const SizedBox(height: 32),
+                      SizedBox(height: 32.h),
                     ],
                   ),
                 ),
@@ -64,14 +65,14 @@ class RewardsHomeScreen extends StatelessWidget {
 
   Widget _buildTopBar(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             'Rewards',
             style: GoogleFonts.outfit(
-              fontSize: 24,
+              fontSize: 24.sp,
               fontWeight: FontWeight.w700,
               color: Colors.white,
               letterSpacing: -0.3,
@@ -79,7 +80,7 @@ class RewardsHomeScreen extends StatelessWidget {
           ),
           GestureDetector(
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderHistoryScreen())),
-            child: Icon(Icons.menu, color: Colors.white.withOpacity(0.9), size: 26),
+            child: Icon(Icons.menu, color: Colors.white.withValues(alpha: 0.9), size: 26.sp),
           ),
         ],
       ),
@@ -90,54 +91,55 @@ class RewardsHomeScreen extends StatelessWidget {
     return Builder(builder: (context) => GestureDetector(
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SearchScreen())),
       child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Container(
-        height: 46,
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.10),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white.withOpacity(0.08)),
-        ),
-        child: Row(
-          children: [
-            const SizedBox(width: 14),
-            Text(
-              'Search Brands/ Categories',
-              style: GoogleFonts.outfit(
-                fontSize: 13.5,
-                color: Colors.white.withOpacity(0.45),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Container(
+          height: 46.h,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.10),
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+          ),
+          child: Row(
+            children: [
+              SizedBox(width: 14.w),
+              Text(
+                'Search Brands/ Categories',
+                style: GoogleFonts.outfit(
+                  fontSize: 13.5.sp,
+                  color: Colors.white.withValues(alpha: 0.45),
+                ),
               ),
-            ),
-            const Spacer(),
-            Icon(Icons.search, color: Colors.white.withOpacity(0.5), size: 20),
-            const SizedBox(width: 14),
-          ],
+              const Spacer(),
+              Icon(Icons.search, color: Colors.white.withValues(alpha: 0.5), size: 20.sp),
+              SizedBox(width: 14.w),
+            ],
+          ),
         ),
       ),
-    )));
+    ));
   }
 
   Widget _buildCategoryChips() {
     const categories = ['Quick Commerce', 'Entertainment', 'Fashion', 'Electronics'];
     return SizedBox(
-      height: 48,
+      height: 48.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
         itemCount: categories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, __) => SizedBox(width: 8.w),
         itemBuilder: (context, i) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.12),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white.withOpacity(0.10)),
+            color: Colors.white.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(20.r),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
           ),
           child: Text(
             categories[i],
             style: GoogleFonts.outfit(
-              fontSize: 12.5,
-              color: Colors.white.withOpacity(0.85),
+              fontSize: 12.5.sp,
+              color: Colors.white.withValues(alpha: 0.85),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -148,17 +150,17 @@ class RewardsHomeScreen extends StatelessWidget {
 
   Widget _buildSectionHeader(String title, BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+          Text(title, style: GoogleFonts.outfit(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.white)),
           GestureDetector(
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AllCategoriesScreen())),
             child: Row(children: [
-              Text('Explore', style: GoogleFonts.outfit(fontSize: 13, color: Colors.white.withOpacity(0.6))),
-              const SizedBox(width: 2),
-              Icon(Icons.chevron_right, color: Colors.white.withOpacity(0.6), size: 18),
+              Text('Explore', style: GoogleFonts.outfit(fontSize: 13.sp, color: Colors.white.withValues(alpha: 0.6))),
+              SizedBox(width: 2.w),
+              Icon(Icons.chevron_right, color: Colors.white.withValues(alpha: 0.6), size: 18.sp),
             ]),
           ),
         ],
@@ -174,18 +176,16 @@ class RewardsHomeScreen extends StatelessWidget {
     ];
 
     return SizedBox(
-      height: 150,
+      height: 150.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
         itemCount: brands.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        separatorBuilder: (_, __) => SizedBox(width: 12.w),
         itemBuilder: (context, i) => GestureDetector(
           onTap: () => Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => VoucherDetailScreen(brand: brands[i]),
-            ),
+            MaterialPageRoute(builder: (_) => VoucherDetailScreen(brand: brands[i])),
           ),
           child: BrandCard(brand: brands[i]),
         ),
@@ -195,29 +195,28 @@ class RewardsHomeScreen extends StatelessWidget {
 
   Widget _buildOptifiiPromo() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Container(
-        height: 160,
+        height: 160.h,
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [Color(0xFF6B3FD4), Color(0xFF9B5CF5)],
           ),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(18.r),
         ),
         child: Stack(
           children: [
-            // Decorative circles
             Positioned(
               right: -20,
               top: -20,
               child: Container(
-                width: 100,
-                height: 100,
+                width: 100.w,
+                height: 100.h,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.07),
+                  color: Colors.white.withValues(alpha: 0.07),
                 ),
               ),
             ),
@@ -225,16 +224,16 @@ class RewardsHomeScreen extends StatelessWidget {
               right: 20,
               bottom: -30,
               child: Container(
-                width: 130,
-                height: 130,
+                width: 130.w,
+                height: 130.h,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.06),
+                  color: Colors.white.withValues(alpha: 0.06),
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(20.r),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -242,62 +241,36 @@ class RewardsHomeScreen extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        width: 30,
-                        height: 30,
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Center(
+                        width: 30.w,
+                        height: 30.h,
+                        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                        child: Center(
                           child: Text('O',
                               style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: Color(0xFF6B3FD4))),
+                                  fontSize: 14.sp,
+                                  color: const Color(0xFF6B3FD4))),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8.w),
                       Text(
                         'OptiFii',
-                        style: GoogleFonts.outfit(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
+                        style: GoogleFonts.outfit(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.white),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Make Every Gift',
-                    style: GoogleFonts.outfit(
-                      fontSize: 13,
-                      color: Colors.white.withOpacity(0.8),
-                    ),
-                  ),
-                  Text(
-                    'Feel Special',
-                    style: GoogleFonts.outfit(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 10.h),
+                  Text('Make Every Gift',
+                      style: GoogleFonts.outfit(fontSize: 13.sp, color: Colors.white.withValues(alpha: 0.8))),
+                  Text('Feel Special',
+                      style: GoogleFonts.outfit(fontSize: 20.sp, fontWeight: FontWeight.w800, color: Colors.white)),
+                  SizedBox(height: 12.h),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      'Explore now',
-                      style: GoogleFonts.outfit(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF6B3FD4),
-                      ),
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 7.h),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20.r)),
+                    child: Text('Explore now',
+                        style: GoogleFonts.outfit(
+                            fontSize: 12.5.sp, fontWeight: FontWeight.w600, color: const Color(0xFF6B3FD4))),
                   ),
                 ],
               ),
@@ -316,18 +289,16 @@ class RewardsHomeScreen extends StatelessWidget {
     ];
 
     return SizedBox(
-      height: 150,
+      height: 150.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
         itemCount: brands.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        separatorBuilder: (_, __) => SizedBox(width: 12.w),
         itemBuilder: (context, i) => GestureDetector(
           onTap: () => Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => VoucherDetailScreen(brand: brands[i]),
-            ),
+            MaterialPageRoute(builder: (_) => VoucherDetailScreen(brand: brands[i])),
           ),
           child: BrandCard(brand: brands[i], isLight: true),
         ),
@@ -345,31 +316,22 @@ class _BrandData {
   const _BrandData(this.name, this.discount, this.bgColor, this.logo);
 }
 
-// ignore: library_private_types_in_public_api
-class BrandDataModel {
-  final String name;
-  final String discount;
-  final Color bgColor;
-  final Widget logo;
-  const BrandDataModel(this.name, this.discount, this.bgColor, this.logo);
-}
-
 // ── Logo Widgets ─────────────────────────────────────────────────────────
 class _FlipkartLogo extends StatelessWidget {
   const _FlipkartLogo();
   @override
   Widget build(BuildContext context) => Container(
-        width: 52,
-        height: 52,
+        width: 52.w,
+        height: 52.h,
         decoration: BoxDecoration(
           color: const Color(0xFF2874F0),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(10.r),
         ),
-        child: const Center(
+        child: Center(
           child: Text('f',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 28,
+                  fontSize: 28.sp,
                   fontWeight: FontWeight.bold,
                   fontStyle: FontStyle.italic)),
         ),
@@ -380,15 +342,13 @@ class _SwiggyLogo extends StatelessWidget {
   const _SwiggyLogo();
   @override
   Widget build(BuildContext context) => Container(
-        width: 52,
-        height: 52,
+        width: 52.w,
+        height: 52.h,
         decoration: BoxDecoration(
           color: const Color(0xFFFC8019),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(10.r),
         ),
-        child: const Center(
-          child: Icon(Icons.location_on, color: Colors.white, size: 28),
-        ),
+        child: Center(child: Icon(Icons.location_on, color: Colors.white, size: 28.sp)),
       );
 }
 
@@ -396,18 +356,15 @@ class _MakemytripLogo extends StatelessWidget {
   const _MakemytripLogo();
   @override
   Widget build(BuildContext context) => Container(
-        width: 52,
-        height: 52,
+        width: 52.w,
+        height: 52.h,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(10.r),
         ),
-        child: const Center(
+        child: Center(
           child: Text('M',
-              style: TextStyle(
-                  color: Color(0xFF1A9ED0),
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold)),
+              style: TextStyle(color: const Color(0xFF1A9ED0), fontSize: 26.sp, fontWeight: FontWeight.bold)),
         ),
       );
 }
@@ -415,12 +372,12 @@ class _MakemytripLogo extends StatelessWidget {
 class _LifestyleLogo extends StatelessWidget {
   const _LifestyleLogo();
   @override
-  Widget build(BuildContext context) => const Center(
+  Widget build(BuildContext context) => Center(
         child: Text('lifestyle',
             style: TextStyle(
-                fontSize: 16,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF1A1040),
+                color: const Color(0xFF1A1040),
                 letterSpacing: -0.5)),
       );
 }
@@ -428,12 +385,10 @@ class _LifestyleLogo extends StatelessWidget {
 class _AmazonLogo extends StatelessWidget {
   const _AmazonLogo();
   @override
-  Widget build(BuildContext context) => const Center(
+  Widget build(BuildContext context) => Center(
         child: Text('amazon.',
             style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: Color(0xFF1A1040))),
+                fontSize: 18.sp, fontWeight: FontWeight.w800, color: const Color(0xFF1A1040))),
       );
 }
 
@@ -441,21 +396,15 @@ class _BigbasketLogo extends StatelessWidget {
   const _BigbasketLogo();
   @override
   Widget build(BuildContext context) => Container(
-        width: 52,
-        height: 52,
+        width: 52.w,
+        height: 52.h,
         decoration: BoxDecoration(
           color: const Color(0xFF84C441),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(10.r),
         ),
-        child: const Center(
+        child: Center(
           child: Text('bb',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold)),
+              style: TextStyle(color: Colors.white, fontSize: 22.sp, fontWeight: FontWeight.bold)),
         ),
       );
 }
-
-// Export the model for use in other files
-typedef BrandCardData = _BrandData;

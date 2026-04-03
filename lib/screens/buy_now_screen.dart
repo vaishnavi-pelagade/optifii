@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'payment_success_screen.dart';
 
@@ -29,19 +30,19 @@ class BuyNowScreen extends StatelessWidget {
               Expanded(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.h),
                       _buildOrderSummaryCard(),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16.h),
                       _buildProceedButton(context),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       _buildVoucherPreviewCard(),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24.h),
                       _buildTabSection(),
-                      const SizedBox(height: 40),
+                      SizedBox(height: 40.h),
                     ],
                   ),
                 ),
@@ -55,19 +56,24 @@ class BuyNowScreen extends StatelessWidget {
 
   Widget _buildTopBar(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
       child: Row(
         children: [
           GestureDetector(
             onTap: () => Navigator.pop(context),
             child: Container(
-              width: 36, height: 36,
-              decoration: BoxDecoration(color: Colors.white.withOpacity(0.12), shape: BoxShape.circle),
-              child: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 15),
+              width: 36.w,
+              height: 36.h,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 15.sp),
             ),
           ),
-          const SizedBox(width: 16),
-          Text('Rewards', style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+          SizedBox(width: 16.w),
+          Text('Rewards',
+              style: GoogleFonts.outfit(fontSize: 18.sp, fontWeight: FontWeight.w700, color: Colors.white)),
         ],
       ),
     );
@@ -75,67 +81,82 @@ class BuyNowScreen extends StatelessWidget {
 
   Widget _buildOrderSummaryCard() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.07),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.white.withOpacity(0.10)),
+        color: Colors.white.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Order Summary', style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
-          const SizedBox(height: 16),
+          Text('Order Summary',
+              style: GoogleFonts.outfit(fontSize: 17.sp, fontWeight: FontWeight.w700, color: Colors.white)),
+          SizedBox(height: 16.h),
           _buildSummaryRow('Flipkart voucher', '₹ 1,000', isHeader: true),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           _buildDivider(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           _buildSummaryRow('Net order Value', '₹ 1,000'),
-          const SizedBox(height: 8),
+          SizedBox(height: 8.h),
           _buildSummaryRow('Total Discount value', '-₹50', isDiscount: true),
-          const SizedBox(height: 8),
+          SizedBox(height: 8.h),
           _buildSummaryRow('Total Order Value (Inc. all Taxes)', '₹ 950'),
-          const SizedBox(height: 16),
+          SizedBox(height: 16.h),
           _buildDivider(),
-          const SizedBox(height: 14),
+          SizedBox(height: 14.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('You Pay', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+              Text('You Pay',
+                  style: GoogleFonts.outfit(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.white)),
               Row(children: [
-                Text('Rs. 1000  ', style: GoogleFonts.outfit(fontSize: 13, color: Colors.white.withOpacity(0.40),
-                    decoration: TextDecoration.lineThrough, decorationColor: Colors.white.withOpacity(0.40))),
-                Text('Rs. 950', style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.w800, color: Colors.white)),
+                Text('Rs. 1000  ',
+                    style: GoogleFonts.outfit(
+                        fontSize: 13.sp,
+                        color: Colors.white.withValues(alpha: 0.40),
+                        decoration: TextDecoration.lineThrough,
+                        decorationColor: Colors.white.withValues(alpha: 0.40))),
+                Text('Rs. 950',
+                    style: GoogleFonts.outfit(fontSize: 20.sp, fontWeight: FontWeight.w800, color: Colors.white)),
               ]),
             ],
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14.h),
           _buildDivider(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           Row(children: [
-            const Icon(Icons.bolt, color: Color(0xFFFFD700), size: 16),
-            const SizedBox(width: 4),
+            Icon(Icons.bolt, color: const Color(0xFFFFD700), size: 16.sp),
+            SizedBox(width: 4.w),
             RichText(
               text: TextSpan(
-                style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.6)),
+                style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.6)),
                 children: [
                   const TextSpan(text: 'Woah! You just received a total '),
-                  TextSpan(text: 'discount of ₹50', style: GoogleFonts.outfit(fontSize: 12.5, color: const Color(0xFF7B5CF5), fontWeight: FontWeight.w600)),
+                  TextSpan(
+                      text: 'discount of ₹50',
+                      style: GoogleFonts.outfit(
+                          fontSize: 12.5.sp, color: const Color(0xFF7B5CF5), fontWeight: FontWeight.w600)),
                 ],
               ),
             ),
           ]),
-          const SizedBox(height: 10),
+          SizedBox(height: 10.h),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(Icons.lock_outline, size: 13, color: Colors.white.withOpacity(0.40)),
-            const SizedBox(width: 4),
-            Text('Safe & secure payment', style: GoogleFonts.outfit(fontSize: 11.5, color: Colors.white.withOpacity(0.40))),
-            const SizedBox(width: 6),
-            // Razorpay logo placeholder
+            Icon(Icons.lock_outline, size: 13.sp, color: Colors.white.withValues(alpha: 0.40)),
+            SizedBox(width: 4.w),
+            Text('Safe & secure payment',
+                style: GoogleFonts.outfit(fontSize: 11.5.sp, color: Colors.white.withValues(alpha: 0.40))),
+            SizedBox(width: 6.w),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: Colors.white.withOpacity(0.12), borderRadius: BorderRadius.circular(6)),
-              child: Text('razorpay', style: GoogleFonts.outfit(fontSize: 11, fontWeight: FontWeight.w700, color: Colors.white.withOpacity(0.70))),
+              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(6.r),
+              ),
+              child: Text('razorpay',
+                  style: GoogleFonts.outfit(
+                      fontSize: 11.sp, fontWeight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.70))),
             ),
           ]),
         ],
@@ -148,24 +169,22 @@ class BuyNowScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
-          child: Text(label, style: GoogleFonts.outfit(
-            fontSize: isHeader ? 14 : 13,
-            fontWeight: isHeader ? FontWeight.w600 : FontWeight.w400,
-            color: Colors.white.withOpacity(isHeader ? 0.9 : 0.6),
-          )),
+          child: Text(label,
+              style: GoogleFonts.outfit(
+                  fontSize: isHeader ? 14.sp : 13.sp,
+                  fontWeight: isHeader ? FontWeight.w600 : FontWeight.w400,
+                  color: Colors.white.withValues(alpha: isHeader ? 0.9 : 0.6))),
         ),
-        Text(value, style: GoogleFonts.outfit(
-          fontSize: isHeader ? 14 : 13,
-          fontWeight: isHeader ? FontWeight.w600 : FontWeight.w500,
-          color: isDiscount ? const Color(0xFF5FC88F) : Colors.white.withOpacity(0.85),
-        )),
+        Text(value,
+            style: GoogleFonts.outfit(
+                fontSize: isHeader ? 14.sp : 13.sp,
+                fontWeight: isHeader ? FontWeight.w600 : FontWeight.w500,
+                color: isDiscount ? const Color(0xFF5FC88F) : Colors.white.withValues(alpha: 0.85))),
       ],
     );
   }
 
-  Widget _buildDivider() {
-    return Divider(color: Colors.white.withOpacity(0.10), height: 1);
-  }
+  Widget _buildDivider() => Divider(color: Colors.white.withValues(alpha: 0.10), height: 1);
 
   Widget _buildProceedButton(BuildContext context) {
     return GestureDetector(
@@ -175,39 +194,60 @@ class BuyNowScreen extends StatelessWidget {
         (route) => route.isFirst,
       ),
       child: Container(
-        width: double.infinity, height: 54,
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
-        child: Center(child: Text('Proceed to Pay', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF1A1040)))),
+        width: double.infinity,
+        height: 54.h,
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30.r)),
+        child: Center(
+          child: Text('Proceed to Pay',
+              style: GoogleFonts.outfit(
+                  fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF1A1040))),
+        ),
       ),
     );
   }
 
   Widget _buildVoucherPreviewCard() {
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
         color: const Color(0xFF1E1640),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Row(
         children: [
           Container(
-            width: 62, height: 62,
-            decoration: BoxDecoration(color: const Color(0xFF3B63E8), borderRadius: BorderRadius.circular(12)),
-            child: const Center(child: Text('f', style: TextStyle(color: Color(0xFFFFCC00), fontSize: 34, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic))),
+            width: 62.w,
+            height: 62.h,
+            decoration: BoxDecoration(color: const Color(0xFF3B63E8), borderRadius: BorderRadius.circular(12.r)),
+            child: Center(
+              child: Text('f',
+                  style: TextStyle(
+                      color: const Color(0xFFFFCC00),
+                      fontSize: 34.sp,
+                      fontWeight: FontWeight.bold,
+                      fontStyle: FontStyle.italic)),
+            ),
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: 14.w),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Flipkart Voucher', style: GoogleFonts.outfit(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
-              const SizedBox(height: 2),
-              Text('Quantity: 1', style: GoogleFonts.outfit(fontSize: 12, color: Colors.white.withOpacity(0.5))),
+              Text('Flipkart Voucher',
+                  style: GoogleFonts.outfit(fontSize: 15.sp, fontWeight: FontWeight.w700, color: Colors.white)),
+              SizedBox(height: 2.h),
+              Text('Quantity: 1',
+                  style: GoogleFonts.outfit(fontSize: 12.sp, color: Colors.white.withValues(alpha: 0.5))),
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('Rs. 1000', style: GoogleFonts.outfit(fontSize: 12, color: Colors.white.withOpacity(0.40), decoration: TextDecoration.lineThrough, decorationColor: Colors.white.withOpacity(0.40))),
-            Text('Rs. 950', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+            Text('Rs. 1000',
+                style: GoogleFonts.outfit(
+                    fontSize: 12.sp,
+                    color: Colors.white.withValues(alpha: 0.40),
+                    decoration: TextDecoration.lineThrough,
+                    decorationColor: Colors.white.withValues(alpha: 0.40))),
+            Text('Rs. 950',
+                style: GoogleFonts.outfit(fontSize: 16.sp, fontWeight: FontWeight.w700, color: Colors.white)),
           ]),
         ],
       ),
@@ -220,15 +260,18 @@ class BuyNowScreen extends StatelessWidget {
       children: [
         Row(children: [
           _TabChip(label: 'Term & Conditions', isSelected: true),
-          const SizedBox(width: 10),
+          SizedBox(width: 10.w),
           _TabChip(label: 'How to Redeem', isSelected: false),
         ]),
-        const SizedBox(height: 16),
-        Text(_lipsumShort, style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.50), height: 1.6)),
-        const SizedBox(height: 12),
-        Text(_lipsumShort, style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.50), height: 1.6)),
-        const SizedBox(height: 12),
-        Text(_lipsumShort, style: GoogleFonts.outfit(fontSize: 12.5, color: Colors.white.withOpacity(0.50), height: 1.6)),
+        SizedBox(height: 16.h),
+        Text(_lipsumShort,
+            style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.50), height: 1.6)),
+        SizedBox(height: 12.h),
+        Text(_lipsumShort,
+            style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.50), height: 1.6)),
+        SizedBox(height: 12.h),
+        Text(_lipsumShort,
+            style: GoogleFonts.outfit(fontSize: 12.5.sp, color: Colors.white.withValues(alpha: 0.50), height: 1.6)),
       ],
     );
   }
@@ -242,13 +285,17 @@ class _TabChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: isSelected ? Colors.white.withOpacity(0.15) : Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(isSelected ? 0.25 : 0.12)),
+        color: isSelected ? Colors.white.withValues(alpha: 0.15) : Colors.transparent,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: Colors.white.withValues(alpha: isSelected ? 0.25 : 0.12)),
       ),
-      child: Text(label, style: GoogleFonts.outfit(fontSize: 13, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: Colors.white.withOpacity(isSelected ? 1.0 : 0.55))),
+      child: Text(label,
+          style: GoogleFonts.outfit(
+              fontSize: 13.sp,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+              color: Colors.white.withValues(alpha: isSelected ? 1.0 : 0.55))),
     );
   }
 }

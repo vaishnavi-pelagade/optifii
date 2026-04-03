@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'order_details_screen.dart';
 
@@ -49,39 +50,44 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen>
               Expanded(
                 child: Stack(
                   children: [
-                    // Floating dots decoration
                     ..._buildFloatingDots(),
-                    // Main content
                     Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Animated check circle
                           ScaleTransition(
                             scale: _scaleAnim,
                             child: Container(
-                              width: 100, height: 100,
+                              width: 100.w,
+                              height: 100.h,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 border: Border.all(color: Colors.white, width: 3),
-                                color: Colors.white.withOpacity(0.05),
+                                color: Colors.white.withValues(alpha: 0.05),
                               ),
-                              child: const Icon(Icons.check_rounded, color: Colors.white, size: 52),
+                              child: Icon(Icons.check_rounded, color: Colors.white, size: 52.sp),
                             ),
                           ),
-                          const SizedBox(height: 32),
+                          SizedBox(height: 32.h),
                           FadeTransition(
                             opacity: _fadeAnim,
                             child: Column(children: [
                               Text(
                                 'Purchase Successful',
-                                style: GoogleFonts.outfit(fontSize: 26, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -0.5),
+                                style: GoogleFonts.outfit(
+                                    fontSize: 26.sp,
+                                    fontWeight: FontWeight.w900,
+                                    color: Colors.white,
+                                    letterSpacing: -0.5),
                               ),
-                              const SizedBox(height: 10),
+                              SizedBox(height: 10.h),
                               Text(
                                 'Yahoo! You have successfully purchased an\nAmazon Voucher',
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.outfit(fontSize: 14, color: Colors.white.withOpacity(0.60), height: 1.5),
+                                style: GoogleFonts.outfit(
+                                    fontSize: 14.sp,
+                                    color: Colors.white.withValues(alpha: 0.60),
+                                    height: 1.5),
                               ),
                             ]),
                           ),
@@ -101,15 +107,19 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen>
 
   Widget _buildTopBar(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
       child: Row(
         children: [
           GestureDetector(
             onTap: () => Navigator.pop(context),
             child: Container(
-              width: 36, height: 36,
-              decoration: BoxDecoration(color: Colors.white.withOpacity(0.12), shape: BoxShape.circle),
-              child: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 15),
+              width: 36.w,
+              height: 36.h,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 15.sp),
             ),
           ),
         ],
@@ -127,21 +137,31 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen>
       left: MediaQuery.of(context).size.width * pos[0],
       top: MediaQuery.of(context).size.height * 0.55 * pos[1],
       child: Container(
-        width: 7, height: 7,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withOpacity(0.30)),
+        width: 7.w,
+        height: 7.h,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white.withValues(alpha: 0.30),
+        ),
       ),
     )).toList();
   }
 
   Widget _buildViewVoucherButton(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
+      padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 36.h),
       child: GestureDetector(
-        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderDetailsScreen())),
+        onTap: () => Navigator.push(
+            context, MaterialPageRoute(builder: (_) => const OrderDetailsScreen())),
         child: Container(
-          width: double.infinity, height: 54,
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
-          child: Center(child: Text('View Voucher', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF1A1040)))),
+          width: double.infinity,
+          height: 54.h,
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30.r)),
+          child: Center(
+            child: Text('View Voucher',
+                style: GoogleFonts.outfit(
+                    fontSize: 16.sp, fontWeight: FontWeight.w700, color: const Color(0xFF1A1040))),
+          ),
         ),
       ),
     );
